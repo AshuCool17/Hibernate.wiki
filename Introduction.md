@@ -31,7 +31,3 @@ Generates pom.xml
 Just mention all dependencies of your project in pom.xml.
 The dependencies xml code can be obtained from maven website
 On saving the file, it downloads all required jars
-
-
-
-## _asfjhsdbvjhsdbcjsdbc_
