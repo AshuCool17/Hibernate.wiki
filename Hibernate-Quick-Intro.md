@@ -68,11 +68,11 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 ***
 
 ## States of object  
-# Transient  
+**Transient**  
 Object just created , no primary key, not associated with any session.  
-# Persistent  
+**Persistent**  
 If session is open and we save/retrieve the instance in DB.  
-# Detached  
+**Detached**  
 If the session is closed.
 
 ## Three inheritance mapping strategies  
