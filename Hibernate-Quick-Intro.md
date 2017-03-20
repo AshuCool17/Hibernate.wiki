@@ -5,14 +5,8 @@
 * DB independent.
 * Caching technique.
 * Simplifies complex join operations.
-* Performance enhancemenr in many cases due to caching.
-* Automatic table generation.
-
-Q-> Where not to use Hibernate ?  
-A-> In Applications where native query is already available.  
-
-Q-> Difference between save and persist method ?  
-A-> save method returns generated id whereas persist doesn't.  
+* Performance enhancement in many cases due to caching.
+* Automatic table generation.  
 
 ## Notes  
 * If save method is invoked outside transaction, ensure calling flush() to save cascaded objects.
@@ -22,7 +16,7 @@ A-> save method returns generated id whereas persist doesn't.
 * @Basic -> Allows us to declare the fetching strategy for a property  
 @Basic(fetch = FetchType.LAZY)  
 * @Transient -> Declaring this wont persist the field save into DB, null will be saved.
-* @Temporal -> saves the date field without timestamp.
+* @Temporal -> saves the date field without time stamp.
 ***
 
 ## Caching in Hibernate  
@@ -64,7 +58,14 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 | update()  | merge() |
 | --------- | ------- |
 |To edit changes| To combine changes|
-|Use if we are sure that the object is in the same session| Use if we are unsure of state of the session|
+|Use if we are sure that the object is in the same session| Use if we are unsure of state of the session|  
+
+## Entity & Value Objects  
+| Entity Objects| Value Objects|
+| ------------- | ------------ |
+|Are mutable| Are Immutable|
+|Have meaning when used independently| Do not have significance without Entity Object|
+|Eg. - User Object| Eg. - Address Object|  
 ***
 
 ## States of object  
@@ -75,10 +76,10 @@ If session is open and we save/retrieve the instance in DB.
 **Detached**  
 If the session is closed.
 
-## Three inheritance mapping strategies  
-**Table per hierarchy**  
-**Table per concrete class**  
-**Table per subclass**  
+## Inheritance mapping strategies  
+1. Table per hierarchy
+2. Table per concrete class
+3. Table per subclass
 
 ## Automatic Dirty Checking  
 ADC calls update() automatically on the objects that are modified in the transaction.  
@@ -86,9 +87,10 @@ ADC calls update() automatically on the objects that are modified in the transac
 ## Lazy Loading
 Technique in which objects are loaded on demand basis. Since Hibernate 3, lazy loading is enabled by default.  
 
-## Entity & Value Objects  
-| Entity Objects| Value Objects|
-| ------------- | ------------ |
-|Are mutable| Are Immutable|
-|Have meaning when used independently| Do not have significance without Entity Object|
-|Eg. - User Object| Eg. - Address Object|
+## Question & Answers
+
+Q-> Where not to use Hibernate ?  
+A-> In Applications where native query is already available.  
+
+Q-> Difference between save and persist method ?  
+A-> save method returns generated id whereas persist doesn't.  
