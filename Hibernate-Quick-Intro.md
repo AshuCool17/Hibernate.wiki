@@ -76,9 +76,9 @@ If session is open and we save/retrieve the instance in DB.
 If the session is closed.
 
 ## Three inheritance mapping strategies  
-Table per hierarchy  
-Table per concrete class  
-Table per subclass  
+**Table per hierarchy**  
+**Table per concrete class**  
+**Table per subclass**  
 
 ## Automatic Dirty Checking  
 ADC calls update() automatically on the objects that are modified in the transaction.  
