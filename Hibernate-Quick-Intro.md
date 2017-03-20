@@ -6,17 +6,7 @@
 * Caching technique.
 * Simplifies complex join operations.
 * Performance enhancement in many cases due to caching.
-* Automatic table generation.  
-
-## Notes  
-* If save method is invoked outside transaction, ensure calling flush() to save cascaded objects.
-* update() is fired as soon as there is change in persisted object.
-* load() should have default constructor to take effect.
-* session.refresh() ->Re-reads the state of the given instance from the underlying DB
-* @Basic -> Allows us to declare the fetching strategy for a property  
-@Basic(fetch = FetchType.LAZY)  
-* @Transient -> Declaring this wont persist the field save into DB, null will be saved.
-* @Temporal -> saves the date field without time stamp.
+* Automatic table generation.
 ***
 
 ## Caching in Hibernate  
@@ -87,6 +77,16 @@ ADC calls update() automatically on the objects that are modified in the transac
 ## Lazy Loading
 Technique in which objects are loaded on demand basis. Since Hibernate 3, lazy loading is enabled by default.  
 
+## Notes  
+* If save method is invoked outside transaction, ensure calling flush() to save cascaded objects.
+* update() is fired as soon as there is change in persisted object.
+* load() should have default constructor to take effect.
+* session.refresh() ->Re-reads the state of the given instance from the underlying DB
+* @Basic -> Allows us to declare the fetching strategy for a property  
+@Basic(fetch = FetchType.LAZY)  
+* @Transient -> Declaring this wont persist the field save into DB, null will be saved.
+* @Temporal -> saves the date field without time stamp.
+***
 ## Question & Answers
 
 Q-> Where not to use Hibernate ?  
