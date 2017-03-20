@@ -1,5 +1,5 @@
 ### Hibernate  
-* ORM tool, maps classes with tables.
+* ORM tool, maps classes with tables and Java DT to SQL DT.
 * Data Query & retrieval facilities.
 * Open Source & Light weight.
 * DB independent.
@@ -18,6 +18,11 @@ A-> save method returns generated id whereas persist doesn't.
 * If save method is invoked outside transaction, ensure calling flush() to save cascaded objects.
 * update() is fired as soon as there is change in persisted object.
 * load() should have default constructor to take effect.
+* session.refresh() ->Re-reads the state of the given instance from the underlying DB
+* @Basic -> Allows us to declare the fetching strategy for a property  
+@Basic(fetch = FetchType.LAZY)  
+* @Transient -> Declaring this wont persist the field save into DB, null will be saved.
+* @Temporal -> saves the date field without timestamp.
 ***
 
 ## Caching in Hibernate  
@@ -28,7 +33,7 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 * Works within the same session(Session scope).
 
 ## Secondary level Cache  
-* Works within the same application(Application scope).  
+* Works within the same application,objects across multiple sessions(Application scope).  
 * It is enabled by @Cache(usage = CacheConcurrencyStrategy.None, region="Student")  
 * Verifies whether data is present in Primary level Cache, if not then will search from Secondary level Cache.  
 * During load(), if the data is present in Secondary level Cache, it will load data into the Primary level Cache.  
@@ -45,6 +50,7 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 * Maintains connection between hibernate application & DB.  
 * Not a Thread-safe object.  
 * There can be any number of session objects in a session factory.  
+***
 
 ## Difference between get() and load()  
 | get()  | load() |
@@ -52,4 +58,34 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 |Hits the DB| Doesn't hit the DB|
 |Returns real not proxy object| Returns proxy object|
 |Returns null if object not object| Returns ObjectNotFound Exception if object not object|
-|To be used when we are unsure about the instance existence|To be used when we are sure about the instance exists|
+|To be used when we are unsure about the instance existence|To be used when we are sure about the instance exists|  
+
+## Difference between update() and merge()  
+| update()  | merge() |
+| --------- | ------- |
+|To edit changes| To combine changes|
+|Use if we are sure that the object is in the same session| Use if we are unsure of state of the session|
+***
+
+## States of object  
+# Transient -> Object just created , no primary key, not associated with any session.  
+# Persistent -> If session is open and we save/retrieve the instance in DB.  
+# Detached -> If the session is closed.
+
+## Three inheritance mapping strategies  
+Table per hierarchy  
+Table per concrete class  
+Table per subclass  
+
+## Automatic Dirty Checking  
+ADC calls update() automatically on the objects that are modified in the transaction.  
+
+## Lazy Loading
+Technique in which objects are loaded on demand basis. Since Hibernate 3, lazy loading is enabled by default.  
+
+## Entity & Value Objects  
+| Entity Objects| Value Objects|
+| ------------- | ------------ |
+|Are mutable| Are Immutable|
+|Have meaning when used independently| Do not have significance without Entity Object|
+|Eg. - User Object| Eg. - Address Object|
