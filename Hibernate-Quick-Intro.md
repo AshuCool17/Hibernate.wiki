@@ -19,7 +19,8 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 ## Secondary level Cache  
 * Works within the same application,objects across multiple sessions(Application scope).  
 * It is enabled by @Cache(usage = CacheConcurrencyStrategy.None, region="Student")  
-* Using xml, the same can be achieved by <property name="hibernate.cache.use_second_level_cache">true</property>
+* Using xml, the same can be achieved by  
+`<property name="hibernate.cache.use_second_level_cache">true</property>`
 * Verifies whether data is present in Primary level Cache, if not then will search from Secondary level Cache.  
 * During load(), if the data is present in Secondary level Cache, it will load data into the Primary level Cache.  
 * If data isn't present in both the cache, then only it will access the DB.
