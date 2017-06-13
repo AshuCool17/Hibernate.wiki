@@ -50,7 +50,8 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 | update()  | merge() |
 | --------- | ------- |
 |To edit changes| To combine changes|
-|Use if we are sure that the object is in the same session| Use if we are unsure of state of the session|  
+|Use if we are sure that the object is in the same session| Use if we are unsure of state of the session|
+|To be used if we are sure that the session does not contain an already persistent instance with the same identifier|if you want to merge your modifications at any time without consideration of the state of the session|  
 
 ## Entity & Value Objects  
 | Entity Objects| Value Objects|
