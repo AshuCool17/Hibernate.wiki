@@ -32,7 +32,7 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 * 1 Session Factory object for 1 DB.  
 
 ## Session  
-* Holds the data of Secondary level Cache.  
+* Holds the data of Primary level Cache.  
 * Maintains connection between hibernate application & DB.  
 * Not a Thread-safe object.  
 * There can be any number of session objects in a session factory.  
