@@ -85,12 +85,21 @@ Technique in which objects are loaded on demand basis. Since Hibernate 3, lazy l
 * If save method is invoked outside transaction, ensure calling flush() to save cascaded objects.
 * update() is fired as soon as there is change in persisted object.
 * load() should have default constructor to take effect.
-* session.refresh() ->Re-reads the state of the given instance from the underlying DB
 * @Basic -> Allows us to declare the fetching strategy for a property  
 @Basic(fetch = FetchType.LAZY)  
 * @Transient -> Declaring this wont persist the field save into DB, null will be saved.
 * @Temporal -> saves the date field without time stamp.
 ***
+
+## refresh
+Re-read the state of the given instance from the underlying database.
+
+## evict
+Remove this instance from the session cache. Changes to the instance will not be synchronized with the database.
+
+## flush
+Force this session to flush. Must be called at the end of a unit of work, before committing the transaction and closing the session. Flushing is the process of synchronizing the underlying persistent store with persistable state held in memory.
+
 ## Question & Answers
 
 Q-> Where not to use Hibernate ?  
