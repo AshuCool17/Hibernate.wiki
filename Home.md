@@ -1,14 +1,14 @@
 ### Framework
-Set of rules enforced on developers so that the software product development is predictable. Products & companies love framework, as this is what makes the product less dependent on developers. Examples are are - Spring, Hibernate etc.
+Set of rules enforced on developers so that the software product development is predictable. Products & companies love framework, as this is what makes the product less dependent on developers. Examples are - Spring, Hibernate etc.
 
 ### Library
-Collection of utilities. Using the utilities, developers can ease the work. This doesn't tell user how to develop product. For e.g. jquery
+Collection of utilities. Using the utilities, developers can ease the work. This doesn't tell user how to develop product. For Eg- jquery
 
 ### JPA
 **Java Persistence API**  
 The Java Persistence API is a Java specification for accessing, persisting, & managing data between Java Objects/Classes and relational database.Defined as a part of EJB 3.0. JPA is considered the standard industry approach for ORM like Hibernate, Spring Data etc.  
   
-* JPA is specification .i.e it tells any ORM what interfaces to expose to application developers
+* JPA is specification i.e. it tells any ORM what interfaces to expose to application developers
 * JPA is just a specification & not a product, it cannot perform persistence or anything else by itself.
 * JPA is just a set of interfaces, and requires implementation. There are open-source & commercial JPA implementation to choose from like Hibernate.
 * JPA needs database to persist data.
