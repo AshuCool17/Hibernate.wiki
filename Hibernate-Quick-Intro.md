@@ -47,13 +47,14 @@ DB access is a costly operation. The intention here is to minimize DB access wit
 |To be used when we are unsure about the instance existence|To be used when we are sure about the instance exists|
 |returns the object by fetching it from database or from hibernate cache|returns the reference of an object that might not actually exists.It loads the data from database or cache only when you access other properties of the object.| 
 
-## Difference between update() and merge()  
-Actually the usage of merge() methods will come into picture when ever we try to load the same object again and again into the database. 
+## Difference between update() and merge()   
 | update()  | merge() |
 | --------- | ------- |
 |To edit changes| To combine changes|
 |Use if we are sure that the object is in the same session| Use if we are unsure of state of the session|
 |To be used if we are sure that the session does not contain an already persistent instance with the same identifier|If you want to merge your modifications at any time without consideration of the state of the session.| 
+
+* Actually the usage of merge() methods will come into picture when ever we try to load the same object again and again into the database.
 
 
 ## Entity & Value Objects  
