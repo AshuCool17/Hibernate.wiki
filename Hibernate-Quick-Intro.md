@@ -95,13 +95,21 @@ Technique in which objects are loaded on demand basis. Since Hibernate 3, lazy l
 ***
 
 ## refresh
-Re-read the state of the given instance from the underlying database.
+Re-reads the state of the given instance from the underlying database.
 
 ## evict
 Remove this instance from the session cache. Changes to the instance will not be synchronized with the database.
 
 ## flush
 Force this session to flush. Must be called at the end of a unit of work, before committing the transaction and closing the session. Flushing is the process of synchronizing the underlying persistent store with persistable state held in memory.
+
+## Close
+session.close() method ends the session and releases the JDBC Connection and clean up.
+
+## Difference between clear & evict
+|clear|evict|
+|-----|-----|
+|We can disconnect multiple objects within a session.|We can disconnect single object.|
 
 ## Question & Answers
 
